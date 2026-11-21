@@ -1,0 +1,7 @@
+/* Optional local preview: node preview.cjs, then open the printed URL. Ctrl+C stops it. */
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=__dirname,port=Number(process.env.PORT)||4181;
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.md':'text/plain; charset=utf-8'};
+const server=http.createServer((req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname),file=path.resolve(root,'.'+(pathname.endsWith('/')?pathname+'index.html':pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.setHeader('X-Content-Type-Options','nosniff');res.end(fs.readFileSync(file));}catch{res.writeHead(404).end('Not found');}});
+server.on('error',error=>{console.error(error.code==='EADDRINUSE'?'Port '+port+' is in use. Stop the previous preview or choose a different PORT.':error.message);process.exitCode=1;});
+server.listen(port,'127.0.0.1',()=>console.log('Homepage: http://127.0.0.1:'+port+'/\nFieldwork: http://127.0.0.1:'+port+'/zh/fieldwork.html\nEditor: http://127.0.0.1:'+port+'/editor.html\nPress Ctrl+C to stop.'));

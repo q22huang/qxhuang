@@ -2,6 +2,8 @@
 
 这是可直接上传到 GitHub Pages 的完整静态网站，附带中文内容编辑器。默认首页为英文，点击顶部 **中文 / EN** 可切换到同一页面的另一种语言。
 
+本次以桌面 `Personal Homepage/20261008` 版本为基础，增加了 **调研足迹** 和 **数据资源** 两个栏目。调研地图支持平移、缩放、站点弹窗、年份筛选和同一行程内的顺序连线；视频可关联到行程，数据可链接 GitHub、DOI 或其他发布仓库。详细操作见 [调研与资源维护指南](FIELDWORK-GUIDE.md)。
+
 ## 日常更新：不需要写代码
 
 1. **先完整解压 ZIP**，用 Chrome、Edge 或 Firefox 打开 `editor.html`。不要在压缩包内直接打开。
@@ -13,6 +15,9 @@
 ### 常用操作
 
 - **修改学术主页链接**：选择“基本资料”，填写 ResearchGate 和 Google Scholar 链接。
+- **添加调研地点和行程**：选择“调研行程与地图”，填写日期、介绍，按访问顺序添加站点和坐标。公开后显示在地图页。
+- **添加调研视频**：选择“调研视频”，填写视频平台链接或 MP4 / WebM 直链，并关联调研。没有素材时保留草稿。
+- **添加数据集、代码或工具**：选择“数据资源”，填写中英文介绍和原始发布地址，可补充下载链接、论文、许可及引用。
 - **更新博士在读状态**：在“学生与校友”中选择“在读”，英文页面显示 Ph.D. candidate；毕业后改为“已毕业”。
 - **邮箱显示**：使用 `qxhuang [at] bnu.edu.cn` 这样的形式；网页显示 `[at]`，邮件链接仍可点击。
 
@@ -51,8 +56,10 @@ GitHub 官方说明：https://docs.github.com/en/pages/getting-started-with-gith
 
 | 文件或目录 | 用途 |
 | --- | --- |
-| `index.html` 等根目录 HTML | 六个英文页面 |
-| `zh/` | 六个对应的中文页面 |
+| `index.html` 等根目录 HTML | 八个英文页面 |
+| `zh/` | 八个对应的中文页面 |
+| `fieldwork.html`、`zh/fieldwork.html` | 调研地图、行程和视频 |
+| `data.html`、`zh/data.html` | 数据资源入口 |
 | `editor.html` | 内容管理入口，双击即可使用 |
 | `data/content.json` | 全部中英文内容的可读数据源 |
 | `data/content.js` | 编辑器离线加载资料的副本，由导出或构建自动生成 |
@@ -63,6 +70,8 @@ GitHub 官方说明：https://docs.github.com/en/pages/getting-started-with-gith
 | `assets/package.js`、`bundle.js` | 离线导出完整 ZIP 所需的工具与资源 |
 | `assets/portrait.*` | 个人照片 |
 | `build.cjs` | 可选的命令行构建脚本 |
+| `preview.cjs` | 可选的本地预览服务器，运行 `node preview.cjs` |
+| `FIELDWORK-GUIDE.md` | 调研、视频和数据资源维护指南 |
 | `CONTENT-NOTES.md` | 资料来源及英文整理说明 |
 
 ## 习惯直接改代码时
@@ -73,10 +82,12 @@ GitHub 官方说明：https://docs.github.com/en/pages/getting-started-with-gith
 node build.cjs
 ```
 
-需要 Node.js 18 或更新版本，不需要 `npm install`。它会同时生成十二个页面，刷新编辑器资料及离线导出资源。修改模板、CSS 或编辑器代码后，也运行一次，保证下一次从编辑器导出的文件包含代码变化。
+需要 Node.js 18 或更新版本，不需要 `npm install`。它会同时生成十六个页面，刷新编辑器资料及离线导出资源。修改模板、CSS 或编辑器代码后，也运行一次，保证下一次从编辑器导出的文件包含代码变化。
+
+双击 HTML 可以阅读、编辑和导出；在线地图底图需要通过 HTTP 访问并联网。可运行 `node preview.cjs` 后打开终端显示的地址，或上传 GitHub Pages 后查看。地图库已随包附带，不需要申请地图 API key。
 
 不要直接修改生成的 HTML 或 `data/content.js` 来维护内容，这些文件会在下次导出时重新生成。无需命令行时，始终使用 `editor.html` 即可。
 
 ## 资料核对
 
-本包包含从学校主页整理的 140 篇论文、18 项科研项目、8 部著作或章节及教学、服务、荣誉和学生资料。内容来源及需要人工核对的译名见 `CONTENT-NOTES.md`。后续新增、修订均可在编辑器完成。
+本包保留最新版本中的 141 篇论文、18 项科研项目、8 部著作或章节及教学、服务、荣誉和学生资料，已整理你提供的 2018—2026 年 9 次调研、3 项数据资源和 7 段调研视频（2026 年另有高清下载入口）。内容来源及需要人工核对的译名见 `CONTENT-NOTES.md`。后续新增、修订均可在编辑器完成。
