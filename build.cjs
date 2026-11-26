@@ -7,6 +7,7 @@ for(const [name,html] of Object.entries(Engine.generate(d))){fs.mkdirSync(path.d
 fs.writeFileSync(path.join(root,'data/content.js'),'window.SiteContent = '+Engine.scriptJSON(d)+';\n');
 fs.writeFileSync(path.join(root,'.nojekyll'),'');
 if(d.photo)fs.writeFileSync(path.join(root,Engine.photoPath(d)),Buffer.from(d.photo.base64,'base64'));
+for(const {path:name,photo} of Engine.fieldPhotos(d)){const target=path.join(root,name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,Buffer.from(photo.base64,'base64'));}
 const fixed=['assets/features.js','assets/resources.css','assets/resources.js','assets/maps.js','assets/route-editor.js','assets/vendor/leaflet/leaflet.js','assets/vendor/leaflet/leaflet.css','assets/vendor/leaflet/LICENSE','assets/vendor/leaflet/images/layers.png','assets/vendor/leaflet/images/layers-2x.png','assets/vendor/leaflet/images/marker-icon.png','assets/vendor/leaflet/images/marker-icon-2x.png','assets/vendor/leaflet/images/marker-shadow.png','FIELDWORK-GUIDE.md','assets/style.css','assets/site.js','assets/favicon.svg','assets/portrait.jpg','assets/engine.js','assets/schema.js','assets/package.js','assets/editor.js','assets/editor.css','editor.html','README.md','CONTENT-NOTES.md','build.cjs','.nojekyll'];
 fixed.push('preview.cjs','assets/draft-store.js');
 const bundle={};for(const name of fixed){const target=path.join(root,name);if(!fs.existsSync(target))throw Error('Missing required file: '+name);bundle[name]=fs.readFileSync(target).toString('base64');}
