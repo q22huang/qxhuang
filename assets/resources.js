@@ -4,6 +4,17 @@ const F=window.SiteFeatures;if(!F)return;
 const field=document.getElementById('fieldwork-content'),resources=document.getElementById('datasets-content');
 if(field){
   const {lang,trips,videos}=JSON.parse(field.textContent),w=F.words[lang],T=v=>F.pick(v,lang),E=F.escape,$=id=>document.getElementById(id),year=$('trip-year'),select=$('trip-select'),search=$('trip-search'),map=window.SiteMaps?.create($('field-map'),{lang,status:$('map-status')}),layers=map?L.layerGroup().addTo(map):null;
+  const photoLinks=document.querySelectorAll('[data-photo-link]');
+  if(photoLinks.length){
+    const viewer=document.createElement('dialog');viewer.className='photo-viewer';viewer.setAttribute('aria-label',lang==='zh'?'调研合照大图':'Fieldwork group photo');
+    viewer.innerHTML=`<div class="photo-viewer-toolbar"><p class="photo-viewer-caption"></p><button type="button" class="quiet-button">${lang==='zh'?'关闭':'Close'}</button></div><img alt="">`;
+    document.body.appendChild(viewer);
+    const photo=viewer.querySelector('img'),caption=viewer.querySelector('p');
+    viewer.querySelector('button').addEventListener('click',()=>viewer.close());
+    viewer.addEventListener('click',event=>{if(event.target!==viewer)return;const rect=viewer.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)viewer.close();});
+    viewer.addEventListener('close',()=>photo.removeAttribute('src'));
+    photoLinks.forEach(link=>link.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||typeof viewer.showModal!=='function')return;event.preventDefault();const source=link.querySelector('img');photo.src=source.src;photo.alt=source.alt;caption.textContent=source.alt;viewer.showModal();}));
+  }
   const colors=F.routeColors;
   let shown=trips;
   const matches=r=>(!year.value||r.startDate.startsWith(year.value))&&(!search.value.trim()||JSON.stringify([r.title,r.region,r.summary,r.stops]).toLowerCase().includes(search.value.trim().toLowerCase()));

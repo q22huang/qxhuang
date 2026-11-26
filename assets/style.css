@@ -16,5 +16,8 @@
 
 .student-list li>div{min-width:0}.student-status{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.5}.contact-list a{overflow-wrap:anywhere}
 
+/* Personal research statement and shared admissions notes. */
+.research-letter{font-size:17px;line-height:1.9}.research-headline{font-family:var(--serif);font-size:clamp(1.65rem,2.5vw,2rem);font-weight:500;line-height:1.4;margin:0 0 30px;color:var(--accent)}.about-block{margin:0 0 27px}.about-block h3{font-size:18px;margin:0 0 9px}.about-block p{margin:0 0 13px}.admissions{font-size:16px;line-height:1.8;margin:24px 0}.csc-note{padding:18px 22px;margin:22px 0;background:var(--pale);border-left:3px solid #92afbf}.csc-note h3{font-size:16px;margin-bottom:8px}.csc-note p{font-size:16px;line-height:1.8;margin-bottom:10px}.csc-note p:last-child{margin-bottom:0}.opportunity>.csc-note{background:#fff}.opportunity>h3{font-size:19px;margin-bottom:15px}@media(max-width:550px){.research-letter{font-size:16px;line-height:1.9}.research-headline{font-size:25px}.csc-note{padding:16px 18px}}
+
 /* Additional research channels */
 .primary-nav{gap:16px}.header-inner{gap:18px}.feature-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin:30px 0 42px}.feature-links>a{display:block;text-decoration:none}.feature-links strong{display:block;font-size:18px;font-weight:600;margin-bottom:5px}.feature-links span{display:block;color:var(--muted);font-size:14px;line-height:1.7}.feature-links>a:hover strong{text-decoration:underline}@media(max-width:550px){.feature-links{grid-template-columns:1fr;gap:18px}}@media print{.feature-links{display:none}}
