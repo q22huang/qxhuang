@@ -13,6 +13,54 @@
 @media(max-width:800px){.header-inner{gap:13px}.primary-nav{order:5}.language-switch{font-size:13px;gap:6px}.js .menu-button{padding:5px 10px;min-height:36px}.brand{margin-right:auto}.page-heading h1{overflow-wrap:anywhere}}
 @media(max-width:450px){.header-inner{gap:10px;padding-inline:16px}.brand{font-size:15px;gap:8px}.monogram{width:28px;height:32px}.language-switch{font-size:12px}.js .menu-button{padding:4px 8px}html[lang=zh-CN] h1{font-size:32px}}
 @media print{.language-switch{display:none}}
+/* Funding tables share column widths across the research sections. */
+.research-content{container:research / inline-size}
+.page-heading:has(+ .research-content){margin-bottom:0;padding-bottom:22px;border-bottom:0}
+.research-content .page-toc{margin:0;column-gap:24px}
+.research-content .page-toc a{font-weight:550;text-decoration:none}
+.research-content .page-toc a:hover{text-decoration:underline;text-underline-offset:4px}
+.research-content section{margin-top:40px}
+.research-content .section-heading{margin-bottom:15px}
+.funding-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;line-height:1.55}
+.funding-table th,.funding-table td{padding:15px 12px;vertical-align:top;overflow-wrap:anywhere}
+.funding-table thead th{background:var(--pale);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.02em;padding-block:10px}
+.funding-table tbody tr{border-bottom:1px solid var(--line);break-inside:avoid}
+.funding-table tbody tr:hover{background:#f8fbfc}
+.funding-table tbody th{font-size:15px;font-weight:550;text-wrap:pretty}
+.funding-table td{font-size:14px;padding-top:16px}
+.funding-table .funding-role{width:102px;color:var(--accent);font-weight:550}
+.funding-table .funding-grant{width:180px}
+.funding-table .funding-period{width:162px;font-variant-numeric:tabular-nums}
+html[lang=en] .funding-table .funding-role{width:125px}
+html[lang=en] .funding-table .funding-period{width:180px}
+.funding-table td.funding-period{color:var(--muted)}
+.funding-table td.funding-grant>span:last-child{font-family:Consolas,"Liberation Mono",monospace;font-size:14px}
+.funding-label{display:none}
+.funding-missing{color:var(--muted)}
+.funding-detail{margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:400}
+.funding-detail summary{color:var(--accent);font-size:13px;line-height:1.65;min-height:24px;width:fit-content}
+.funding-detail summary:hover{text-decoration:underline;text-underline-offset:3px}
+.funding-detail p{margin:6px 0 0;line-height:1.6}
+@container research (max-width:710px){
+  .research-content .page-toc{column-gap:17px;row-gap:10px}
+  .research-content section{margin-top:32px}
+  .research-content .section-heading{margin-bottom:10px}
+  .funding-table,.funding-table tbody{display:block}
+  .funding-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .funding-table tbody tr{display:grid;grid-template-columns:1fr;gap:4px;padding:17px 0}
+  .funding-table tbody tr:first-child{border-top:1px solid var(--line)}
+  .funding-table tbody tr th,.funding-table tbody tr td{width:auto!important;padding:0}
+  .funding-table tbody tr th{font-size:16px;margin-bottom:4px}
+  .funding-table tbody tr td{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px}
+  html[lang=en] .funding-table tbody tr td{grid-template-columns:7.5em minmax(0,1fr)}
+  .funding-table td.funding-period{color:var(--ink)}
+  .funding-label{display:inline;color:var(--muted);font-weight:400;font-size:13px}
+}
+@container research (max-width:490px){
+  .research-content .page-toc{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:18px}
+  .research-content .page-toc a{display:flex;align-items:center;min-height:34px}
+}
+@media print{.research-content .page-toc{display:none}.funding-table tr{break-inside:avoid}}
 
 .student-list li>div{min-width:0}.student-status{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.5}.contact-list a{overflow-wrap:anywhere}
 
